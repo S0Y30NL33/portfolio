@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이소연 | SOYEON LEE — 탐스러운 실험실</title>
+  <meta name="description" content="이소연(SOYEON LEE) 작가 포트폴리오 — 탐스러운 대상을 탐하고, 탐구하고, 탐하다." />
+
+  <!-- 웹폰트 (바탕체 완전 배제, 가독성 높은 산세리프 통일) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --surface-subtle: #fafafa;
+      --text-primary: #141414;
+      --text-secondary: #555555;
+      --text-muted: #8a8a8a;
+      --border-light: #eaeaea;
+      --border-strong: #141414;
+      --pastel-lilac: #d4c4e3;
+      --pastel-pink: #f1b2c6;
+      --pastel-blue: #96c3de;
+      --pastel-green: #9fd195;
+      --pastel-yellow: #ebe08a;
+      --font-sans: 'Pretendard', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-width: 1160px;
+      --header-height: 70px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      overflow-x: hidden;
+      line-height: 1.68;
+      letter-spacing: -0.01em;
+    }
+
+    /* 상단 고정 내비게이션: 첫 화면에서는 숨겨져 있다가 스크롤 시 등장 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+      transition: opacity 0.4s var(--transition-smooth), transform 0.4s var(--transition-smooth);
+    }
+
+    header.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-ko {
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-en {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      transition: width 0.3s var(--transition-smooth);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-primary);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    /* 다국어 전환 바 (KO / EN / 中文 / 日本語) */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 2px;
+      background: #ffffff;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-primary);
+    }
+
+    /* 메인 레이아웃 */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 112px 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 16px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 1. HOME 섹션: 실험실 모눈 + 통일된 파스텔 방울 캔버스 */
+    #home {
+      position: relative;
+      max-width: 100%;
+      width: 100%;
+      height: 100vh;
+      min-height: 580px;
+      padding: 0 24px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      overflow: hidden;
+      background-color: #fcfcfd;
+      background-image:
+        linear-gradient(to right, rgba(74, 98, 130, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 98, 130, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    #color-push-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    .hero-minimal-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.98), 0 0 8px rgba(255, 255, 255, 0.98);
+    }
+
+    .scroll-down-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.3s var(--transition-smooth), opacity 0.3s ease;
+      animation: arrowFloat 2.2s ease-in-out infinite;
+    }
+
+    .scroll-down-arrow:hover {
+      transform: translateY(4px);
+      opacity: 0.7;
+    }
+
+    @keyframes arrowFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* 2. ABOUT 섹션: 왼쪽 전체 확대된 이름 칸 / 오른쪽 상단 THEME + 소개 + MEDIUM & FIELD */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+
+    .about-name-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 0;
+    }
+
+    .about-artist-ko {
+      font-size: clamp(3rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .about-artist-en {
+      font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+    }
+
+    .about-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .about-theme-card {
+      padding: 34px 36px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .about-theme-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-blue));
+    }
+
+    .theme-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .theme-quote {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .about-bio-text {
+      font-size: 1.05rem;
+      line-height: 1.88;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .about-details {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .detail-item dt {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-item dd {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* 3. WORKS 섹션 */
+    .project-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .project-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .tab-btn.upcoming-tab {
+      border-style: dashed;
+    }
+
+    .tab-btn.hidden-tab {
+      display: none;
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .toggle-upcoming-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--text-secondary);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toggle-upcoming-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .project-panel {
+      display: none;
+      animation: panelFade 0.45s var(--transition-smooth);
+    }
+
+    .project-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .artworks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .artwork-item {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .artwork-item:nth-child(even) {
+      grid-template-columns: 0.85fr 1.35fr;
+    }
+
+    .artwork-item:nth-child(even) .artwork-image-box {
+      order: 2;
+    }
+
+    .artwork-item:nth-child(even) .artwork-meta {
+      order: 1;
+      text-align: right;
+    }
+
+    .artwork-image-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 22px;
+      cursor: zoom-in;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .artwork-image-box:hover {
+      border-color: #cccccc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.045);
+    }
+
+    .artwork-image-box img {
+      width: 100%;
+      height: auto;
+      max-height: 680px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+
+    .artwork-image-box:hover img {
+      transform: scale(1.012);
+    }
+
+    .artwork-meta {
+      padding-bottom: 8px;
+    }
+
+    .artwork-num {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .artwork-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .artwork-spec {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .zoom-hint {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .artwork-image-box:hover + .artwork-meta .zoom-hint,
+    .zoom-hint:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .upcoming-placeholder {
+      border: 1px dashed #d4d4d4;
+      background: rgba(250, 250, 250, 0.75);
+      padding: 84px 32px;
+      text-align: center;
+    }
+
+    .upcoming-placeholder .status-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+
+    .upcoming-placeholder h4 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-placeholder p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 4. EXHIBITIONS 섹션 */
+    .exhibition-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    .exhibition-list {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .exhibition-row {
+      display: grid;
+      grid-template-columns: 90px 100px 1fr auto;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 8px;
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.25s ease;
+    }
+
+    .exhibition-row:hover {
+      background-color: rgba(250, 250, 250, 0.9);
+    }
+
+    .exhibition-row.hidden-row {
+      display: none;
+    }
+
+    .ex-year {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .ex-type {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      text-align: center;
+      width: fit-content;
+    }
+
+    .ex-type.solo {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .ex-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .ex-venue {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* 5. CONTACT 섹션 */
+    .contact-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 56px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .contact-copy h3 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-copy p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .contact-email-display {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 26px;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    /* 푸터 */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-light);
+      padding: 36px 28px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.97);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--text-primary);
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 75vh;
+      object-fit: contain;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+    }
+
+    .lightbox-caption {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .lightbox-caption h4 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lightbox-caption p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--transition-smooth), transform 0.75s var(--transition-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 태블릿 및 모바일 반응형 최적화 */
+    @media (max-width: 960px) {
+      .nav-container {
+        padding: 0 20px;
+      }
+
+      .nav-right {
+        gap: 12px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid var(--border-light);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 16px;
+        display: none;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .artwork-item,
+      .artwork-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .artwork-item:nth-child(even) .artwork-image-box {
+        order: 1;
+      }
+
+      .artwork-item:nth-child(even) .artwork-meta {
+        order: 2;
+        text-align: left;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .about-name-col {
+        padding: 0;
+      }
+
+      .exhibition-row {
+        grid-template-columns: 58px 72px 1fr;
+        gap: 10px;
+      }
+
+      .ex-venue {
+        grid-column: 3;
+        text-align: left;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 76px 20px;
+      }
+
+      #home {
+        height: 100dvh;
+        padding-bottom: 32px;
+      }
+
+      .brand-en {
+        display: none;
+      }
+
+      .lang-btn {
+        padding: 4px 7px;
+        font-size: 0.68rem;
+      }
+
+      .artworks-list {
+        gap: 64px;
+      }
+
+      .artwork-image-box {
+        padding: 14px;
+      }
+
+      .about-theme-card {
+        padding: 26px 22px;
+      }
+
+      .contact-box {
+        padding: 32px 22px;
+      }
+
+      .contact-links {
+        width: 100%;
+      }
+
+      .contact-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 (스크롤 시 등장) -->
+  <header id="siteHeader">
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-ko" data-i18n="brand_ko">이소연</span>
+        <span class="brand-en" id="brandEn">SOYEON LEE</span>
+      </a>
+
+      <div class="nav-right">
+        <nav>
+          <ul id="navMenu">
+            <li><a href="#home" class="active">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#works">WORKS</a></li>
+            <li><a href="#exhibitions">EXHIBITIONS</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+          </ul>
+        </nav>
+
+        <!-- 4개국어 전환 버튼 -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME: 실험실 모눈 + 통일된 파스텔 유리 방울 인터랙티브 캔버스 -->
+    <section id="home">
+      <canvas id="color-push-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-minimal-footer">
+        <p class="hero-tagline" data-i18n="hero_tagline">탐스러운 실험실에 오신 걸 환영합니다</p>
+        <a href="#about" class="scroll-down-arrow" aria-label="작가 소개로 스크롤">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT: 왼쪽 확대된 이름 영역 / 오른쪽 상단 THEME + 소개 + MEDIUM & FIELD -->
+    <section id="about">
+      <div class="section-header reveal">
+        <h2 class="section-title">ABOUT</h2>
+        <span class="section-sub" data-i18n="about_sub">작가 소개 및 작업 방향</span>
+      </div>
+
+      <div class="about-grid">
+        <!-- 왼쪽 칸: 크게 확장된 작가 이름 영역 -->
+        <div class="about-name-col reveal">
+          <h1 class="about-artist-ko" data-i18n="about_title_ko">이소연</h1>
+          <span class="about-artist-en" id="aboutArtistEn">SOYEON LEE</span>
+        </div>
+
+        <!-- 오른쪽 칸: THEME 카드 + 소개 문구 + MEDIUM & FIELD -->
+        <div class="about-content-col reveal">
+          <div class="about-theme-card">
+            <span class="theme-label" data-i18n="theme_label">THEME · 작업의 주제</span>
+            <p class="theme-quote" data-i18n="theme_quote">“탐스러운 대상을 탐하고, 탐구하고, 탐하다.”</p>
+          </div>
+
+          <p class="about-bio-text" data-i18n="about_bio_html">
+            세상의 흥미로운 구석을 찾아 탐하고 탐구합니다.<br />
+            주제와 매체의 경계를 넘나들며 자유로운 실험을 합니다.
+          </p>
+
+          <dl class="about-details">
+            <div class="detail-item">
+              <dt>MEDIUM &amp; FIELD</dt>
+              <dd data-i18n="artist_field">평면, 입체, 디지털 등</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORKS -->
+    <section id="works">
+      <div class="section-header reveal">
+        <h2 class="section-title">WORKS &amp; PROJECTS</h2>
+        <span class="section-sub" data-i18n="works_sub">작품을 클릭하면 크게 감상할 수 있습니다</span>
+      </div>
+
+      <div class="project-controls reveal">
+        <div class="project-tabs" role="tablist" aria-label="프로젝트 목록">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-project="project1">
+            PROJECT 01
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project2">
+            PROJECT 02 <span class="tab-badge" data-i18n="tbd">미정</span>
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project3">
+            PROJECT 03 <span class="tab-badge" data-i18n="tbd">미정</span>
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project4">
+            PROJECT 04 <span class="tab-badge" data-i18n="tbd">미정</span>
+          </button>
+        </div>
+
+        <button type="button" class="toggle-upcoming-btn" id="toggleUpcomingBtn" data-i18n="more_projects">
+          + 프로젝트 2–4 더보기
+        </button>
+      </div>
+
+      <!-- 프로젝트 1 패널 -->
+      <div class="project-panel active" id="project1" role="tabpanel">
+        <div class="artworks-list">
+          <!-- 작품 1 -->
+          <article class="artwork-item reveal">
+            <div class="artwork-image-box" data-work-index="0" onclick="openWorkLightbox(0)">
+              <img src="이소연,(출).jpg" alt="출:出" />
+            </div>
+            <div class="artwork-meta">
+              <span class="artwork-num">WORK 01</span>
+              <h4 class="artwork-title" data-i18n="work1_title">출:出</h4>
+              <p class="artwork-spec" data-i18n="work1_spec">
+                2025<br />
+                장지에 분채와 먹<br />
+                60.6 × 72.7 cm
+              </p>
+              <span class="zoom-hint" onclick="openWorkLightbox(0)" data-i18n="zoom_hint">확대 보기 ↗</span>
+            </div>
+          </article>
+
+          <!-- 작품 2 -->
+          <article class="artwork-item reveal">
+            <div class="artwork-image-box" data-work-index="1" onclick="openWorkLightbox(1)">
+              <img src="이소연,(휴).jpg" alt="휴:休" />
+            </div>
+            <div class="artwork-meta">
+              <span class="artwork-num">WORK 02</span>
+              <h4 class="artwork-title" data-i18n="work2_title">휴:休</h4>
+              <p class="artwork-spec" data-i18n="work2_spec">
+                2026<br />
+                캔버스에 유채<br />
+                45.5 × 33.4 cm
+              </p>
+              <span class="zoom-hint" onclick="openWorkLightbox(1)" data-i18n="zoom_hint">확대 보기 ↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 프로젝트 2~4 패널 -->
+      <div class="project-panel" id="project2" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 02 · COMING SOON</span>
+          <h4 data-i18n="upcoming_title">추가 예정 프로젝트 (미정)</h4>
+          <p data-i18n="upcoming_desc">새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+
+      <div class="project-panel" id="project3" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 03 · COMING SOON</span>
+          <h4 data-i18n="upcoming_title">추가 예정 프로젝트 (미정)</h4>
+          <p data-i18n="upcoming_desc">새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+
+      <div class="project-panel" id="project4" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 04 · COMING SOON</span>
+          <h4 data-i18n="upcoming_title">추가 예정 프로젝트 (미정)</h4>
+          <p data-i18n="upcoming_desc">새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXHIBITIONS -->
+    <section id="exhibitions">
+      <div class="section-header reveal">
+        <h2 class="section-title">EXHIBITIONS</h2>
+        <span class="section-sub" data-i18n="ex_sub">전시 이력 (최신순)</span>
+      </div>
+
+      <div class="exhibition-filters reveal">
+        <button class="filter-pill active" data-filter="all" data-i18n="filter_all">전체 (7)</button>
+        <button class="filter-pill" data-filter="solo" data-i18n="filter_solo">개인전 (1)</button>
+        <button class="filter-pill" data-filter="group" data-i18n="filter_group">단체전 (6)</button>
+      </div>
+
+      <div class="exhibition-list reveal" id="exhibitionList">
+        <div class="exhibition-row" data-category="solo">
+          <span class="ex-year">2026</span>
+          <span class="ex-type solo" data-i18n="type_solo">개인전</span>
+          <span class="ex-title" data-i18n="ex1_title">탐</span>
+          <span class="ex-venue" data-i18n="venue_spacezero">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2026</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title" data-i18n="ex2_title">비정형 프로토콜</span>
+          <span class="ex-venue" data-i18n="venue_uiwang">의왕스마트시티퀀텀</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2026</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title" data-i18n="ex3_title">판화 단체전</span>
+          <span class="ex-venue" data-i18n="venue_spacezero">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title" data-i18n="ex4_title">공간과 조형 단체전</span>
+          <span class="ex-venue" data-i18n="venue_seoul">서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title">Tradition? Transition!</span>
+          <span class="ex-venue" data-i18n="venue_spacezero">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title">OUR colOUR</span>
+          <span class="ex-venue" data-i18n="venue_spacezero">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2024</span>
+          <span class="ex-type" data-i18n="type_group">단체전</span>
+          <span class="ex-title" data-i18n="ex7_title">실재(實在)와 환상(幻想) 사이</span>
+          <span class="ex-venue" data-i18n="venue_spacezero">스페이스 제로, 서울</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="contact">
+      <div class="section-header reveal">
+        <h2 class="section-title">CONTACT</h2>
+        <span class="section-sub" data-i18n="contact_sub">전시 및 작업 문의</span>
+      </div>
+
+      <div class="contact-box reveal">
+        <div class="contact-copy">
+          <h3 data-i18n="contact_heading">함께 이야기 나누기</h3>
+          <p data-i18n="contact_desc">전시 제안, 작품 문의, 협업 등 언제든 편하게 연락해 주세요.</p>
+          <span class="contact-email-display">lsy043434@gmail.com</span>
+        </div>
+
+        <div class="contact-links">
+          <button type="button" class="contact-btn" id="copyEmailBtn" data-email="lsy043434@gmail.com" data-i18n="btn_copy_email">
+            이메일 주소 복사
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 SOYEON LEE (이소연). All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- 작품 고화질 확대 보기 라이트박스 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" data-i18n="lightbox_close">닫기 ✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <h4 id="lightboxTitle"></h4>
+      <p id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    /* 1. 다국어(KO / EN / ZH / JA) 번역 데이터 */
+    const translations = {
+      ko: {
+        brand_ko: '이소연',
+        about_title_ko: '이소연',
+        hero_tagline: '탐스러운 실험실에 오신 걸 환영합니다',
+        about_sub: '작가 소개 및 작업 방향',
+        theme_label: 'THEME · 작업의 주제',
+        theme_quote: '“탐스러운 대상을 탐하고, 탐구하고, 탐하다.”',
+        about_bio_html: '세상의 흥미로운 구석을 찾아 탐하고 탐구합니다.<br />주제와 매체의 경계를 넘나들며 자유로운 실험을 합니다.',
+        artist_field: '평면, 입체, 디지털 등',
+        works_sub: '작품을 클릭하면 크게 감상할 수 있습니다',
+        tbd: '미정',
+        more_projects: '+ 프로젝트 2–4 더보기',
+        hide_projects: '− 프로젝트 2–4 숨기기',
+        work1_title: '출:出',
+        work1_spec: '2025<br />장지에 분채와 먹<br />60.6 × 72.7 cm',
+        work1_lightbox: '2025 · 장지에 분채와 먹 · 60.6×72.7cm',
+        work2_title: '휴:休',
+        work2_spec: '2026<br />캔버스에 유채<br />45.5 × 33.4 cm',
+        work2_lightbox: '2026 · 캔버스에 유채 · 45.5×33.4cm',
+        zoom_hint: '확대 보기 ↗',
+        upcoming_title: '추가 예정 프로젝트 (미정)',
+        upcoming_desc: '새로운 실험과 작업이 곧 기록될 예정입니다.',
+        ex_sub: '전시 이력 (최신순)',
+        filter_all: '전체 (7)',
+        filter_solo: '개인전 (1)',
+        filter_group: '단체전 (6)',
+        type_solo: '개인전',
+        type_group: '단체전',
+        ex1_title: '탐',
+        ex2_title: '비정형 프로토콜',
+        ex3_title: '판화 단체전',
+        ex4_title: '공간과 조형 단체전',
+        ex7_title: '실재(實在)와 환상(幻想) 사이',
+        venue_spacezero: '스페이스 제로, 서울',
+        venue_uiwang: '의왕스마트시티퀀텀',
+        venue_seoul: '서울',
+        contact_sub: '전시 및 작업 문의',
+        contact_heading: '함께 이야기 나누기',
+        contact_desc: '전시 제안, 작품 문의, 협업 등 언제든 편하게 연락해 주세요.',
+        btn_copy_email: '이메일 주소 복사',
+        btn_copied: '복사 완료 ✓',
+        lightbox_close: '닫기 ✕'
+      },
+      en: {
+        brand_ko: 'SOYEON LEE',
+        about_title_ko: 'SOYEON LEE',
+        hero_tagline: 'Welcome to the Artistic Laboratory',
+        about_sub: 'Artist Bio & Artistic Direction',
+        theme_label: 'THEME · ARTISTIC FOCUS',
+        theme_quote: '“Coveting, exploring, and inquiring into alluring subjects.”',
+        about_bio_html: 'Seeking out and exploring intriguing corners of the world.<br />Experimenting freely across the boundaries of themes and media.',
+        artist_field: '2D, 3D, Digital Media, etc.',
+        works_sub: 'Click on an artwork to view in full size',
+        tbd: 'TBD',
+        more_projects: '+ View Projects 2–4',
+        hide_projects: '− Hide Projects 2–4',
+        work1_title: 'Departure (출:出)',
+        work1_spec: '2025<br />Mineral pigment and ink on Korean paper (Jangji)<br />60.6 × 72.7 cm',
+        work1_lightbox: '2025 · Mineral pigment and ink on Jangji · 60.6×72.7cm',
+        work2_title: 'Rest (휴:休)',
+        work2_spec: '2026<br />Oil on canvas<br />45.5 × 33.4 cm',
+        work2_lightbox: '2026 · Oil on canvas · 45.5×33.4cm',
+        zoom_hint: 'Enlarge ↗',
+        upcoming_title: 'Upcoming Project (TBD)',
+        upcoming_desc: 'New experiments and artworks will be documented soon.',
+        ex_sub: 'Exhibition History (Most Recent First)',
+        filter_all: 'All (7)',
+        filter_solo: 'Solo (1)',
+        filter_group: 'Group (6)',
+        type_solo: 'Solo',
+        type_group: 'Group',
+        ex1_title: 'Tam (탐)',
+        ex2_title: 'Atypical Protocol',
+        ex3_title: 'Printmaking Group Exhibition',
+        ex4_title: 'Space and Form Group Exhibition',
+        ex7_title: 'Between Reality and Illusion',
+        venue_spacezero: 'Space Zero, Seoul',
+        venue_uiwang: 'Uiwang Smart City Quantum',
+        venue_seoul: 'Seoul',
+        contact_sub: 'Exhibition & Artwork Inquiries',
+        contact_heading: 'Get in Touch',
+        contact_desc: 'Feel free to reach out for exhibition proposals, artwork inquiries, or collaborations.',
+        btn_copy_email: 'Copy Email Address',
+        btn_copied: 'Copied ✓',
+        lightbox_close: 'Close ✕'
+      },
+      zh: {
+        brand_ko: '李昭妍',
+        about_title_ko: '李昭妍',
+        hero_tagline: '欢迎来到充满探索乐趣的实验室',
+        about_sub: '艺术家简介与创作方向',
+        theme_label: 'THEME · 创作主题',
+        theme_quote: '“向往、探究并追寻令人着迷的事物。”',
+        about_bio_html: '寻找并探究世界中充满趣味的角落。<br />跨越主题与媒介的边界，进行自由的艺术实验。',
+        artist_field: '平面、立体、数字媒体等',
+        works_sub: '点击作品可查看大图',
+        tbd: '待定',
+        more_projects: '+ 查看项目 2–4',
+        hide_projects: '− 隐藏项目 2–4',
+        work1_title: '出 (출:出)',
+        work1_spec: '2025<br />壮纸设色与水墨<br />60.6 × 72.7 cm',
+        work1_lightbox: '2025 · 壮纸设色与水墨 · 60.6×72.7cm',
+        work2_title: '休 (휴:休)',
+        work2_spec: '2026<br />布面油画<br />45.5 × 33.4 cm',
+        work2_lightbox: '2026 · 布面油画 · 45.5×33.4cm',
+        zoom_hint: '放大查看 ↗',
+        upcoming_title: '即将推出的项目（待定）',
+        upcoming_desc: '新的艺术实验与作品即将记录于此。',
+        ex_sub: '展览履历（按最新顺序）',
+        filter_all: '全部 (7)',
+        filter_solo: '个展 (1)',
+        filter_group: '群展 (6)',
+        type_solo: '个展',
+        type_group: '群展',
+        ex1_title: '探 (탐)',
+        ex2_title: '非典型协议',
+        ex3_title: '版画群展',
+        ex4_title: '空间与造型群展',
+        ex7_title: '实在与幻想之间',
+        venue_spacezero: 'Space Zero，首尔',
+        venue_uiwang: '义王智能城市Quantum',
+        venue_seoul: '首尔',
+        contact_sub: '展览及作品咨询',
+        contact_heading: '联系与交流',
+        contact_desc: '欢迎随时就展览合作、作品收藏等事宜与我联系。',
+        btn_copy_email: '复制邮箱地址',
+        btn_copied: '已复制 ✓',
+        lightbox_close: '关闭 ✕'
+      },
+      ja: {
+        brand_ko: 'イ・ソヨン',
+        about_title_ko: 'イ・ソヨン',
+        hero_tagline: '探究の実験室へようこそ',
+        about_sub: '作家紹介および制作の方向性',
+        theme_label: 'THEME · 制作テーマ',
+        theme_quote: '「心惹かれる対象を求め、探究し、探る。」',
+        about_bio_html: '世界の興味深い片隅を見つけては探り、探究します。<br />テーマとメディアの境界を越え、自由な実験を行っています。',
+        artist_field: '平面、立体、デジタルなど',
+        works_sub: '作品をクリックすると拡大してご覧いただけます',
+        tbd: '未定',
+        more_projects: '+ プロジェクト 2–4 を表示',
+        hide_projects: '− プロジェクト 2–4 を隠す',
+        work1_title: '出 (출:出)',
+        work1_spec: '2025<br />壮紙に岩絵具と墨<br />60.6 × 72.7 cm',
+        work1_lightbox: '2025 · 壮紙に岩絵具と墨 · 60.6×72.7cm',
+        work2_title: '休 (휴:休)',
+        work2_spec: '2026<br />カンヴァスに油彩<br />45.5 × 33.4 cm',
+        work2_lightbox: '2026 · カンヴァスに油彩 · 45.5×33.4cm',
+        zoom_hint: '拡大表示 ↗',
+        upcoming_title: '追加予定プロジェクト（未定）',
+        upcoming_desc: '新しい実験と作品がまもなく記録されます。',
+        ex_sub: '展示歴（最新順）',
+        filter_all: 'すべて (7)',
+        filter_solo: '個展 (1)',
+        filter_group: 'グループ展 (6)',
+        type_solo: '個展',
+        type_group: 'グループ展',
+        ex1_title: '探 (탐)',
+        ex2_title: '非定型プロトコル',
+        ex3_title: '版画グループ展',
+        ex4_title: '空間と造形グループ展',
+        ex7_title: '実在と幻想の間',
+        venue_spacezero: 'スペース・ゼロ、ソウル',
+        venue_uiwang: '義王スマートシティクォンタム',
+        venue_seoul: 'ソウル',
+        contact_sub: '展示および作品のお問い合わせ',
+        contact_heading: 'お問い合わせ',
+        contact_desc: '展示のご提案、作品のお問い合わせ、コラボレーションなどお気軽にご連絡ください。',
+        btn_copy_email: 'メールアドレスをコピー',
+        btn_copied: 'コピー完了 ✓',
+        lightbox_close: '閉じる ✕'
+      }
+    };
+
+    let currentLang = 'ko';
+    let upcomingExpanded = false;
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      /* 영어 선택 시 SOYEON LEE 중복 표기 방지 */
+      const brandEn = document.getElementById('brandEn');
+      const aboutArtistEn = document.getElementById('aboutArtistEn');
+      if (lang === 'en') {
+        brandEn.style.display = 'none';
+        aboutArtistEn.style.display = 'none';
+      } else {
+        brandEn.style.display = '';
+        aboutArtistEn.style.display = '';
+      }
+
+      const toggleUpcomingBtn = document.getElementById('toggleUpcomingBtn');
+      toggleUpcomingBtn.textContent = upcomingExpanded ? dict.hide_projects : dict.more_projects;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
+    /* 2. 스크롤 시 상단 헤더 UI 등장 및 현재 섹션 활성화 */
+    const siteHeader = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('#navMenu a');
+    const sections = document.querySelectorAll('main section');
+
+    function handleScrollUI() {
+      const scrollThreshold = window.innerHeight * 0.45;
+      if (window.scrollY > scrollThreshold) {
+        siteHeader.classList.add('visible');
+      } else {
+        siteHeader.classList.remove('visible');
+        navMenu.classList.remove('open');
+      }
+
+      let current = 'home';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 180;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }
+
+    window.addEventListener('scroll', handleScrollUI, { passive: true });
+    handleScrollUI();
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+      });
+    });
+
+    /* 3. 프로젝트 탭 전환 및 프로젝트 2~4 더보기/숨기기 */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const projectPanels = document.querySelectorAll('.project-panel');
+    const toggleUpcomingBtn = document.getElementById('toggleUpcomingBtn');
+    const upcomingTabs = document.querySelectorAll('.upcoming-tab');
+
+    function activateProject(projectId) {
+      tabButtons.forEach((btn) => {
+        const isMatch = btn.dataset.project === projectId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+
+      projectPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === projectId);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activateProject(btn.dataset.project);
+      });
+    });
+
+    toggleUpcomingBtn.addEventListener('click', () => {
+      upcomingExpanded = !upcomingExpanded;
+      const dict = translations[currentLang];
+      upcomingTabs.forEach((tab) => {
+        tab.classList.toggle('hidden-tab', !upcomingExpanded);
+      });
+
+      if (upcomingExpanded) {
+        toggleUpcomingBtn.textContent = dict.hide_projects;
+      } else {
+        toggleUpcomingBtn.textContent = dict.more_projects;
+        activateProject('project1');
+      }
+    });
+
+    /* 4. 전시 이력 필터 */
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const exhibitionRows = document.querySelectorAll('.exhibition-row');
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+        exhibitionRows.forEach((row) => {
+          if (filter === 'all' || row.dataset.category === filter) {
+            row.classList.remove('hidden-row');
+          } else {
+            row.classList.add('hidden-row');
+          }
+        });
+      });
+    });
+
+    /* 5. 이메일 복사 기능 */
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email;
+      const dict = translations[currentLang];
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = dict.btn_copied;
+        setTimeout(() => {
+          copyEmailBtn.textContent = translations[currentLang].btn_copy_email;
+        }, 2000);
+      } catch (err) {
+        alert(email);
+      }
+    });
+
+    /* 6. 작품 라이트박스 */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    const worksData = [
+      { src: '이소연,(출).jpg', titleKey: 'work1_title', descKey: 'work1_lightbox' },
+      { src: '이소연,(휴).jpg', titleKey: 'work2_title', descKey: 'work2_lightbox' }
+    ];
+
+    function openWorkLightbox(index) {
+      const item = worksData[index];
+      const dict = translations[currentLang];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = dict[item.titleKey];
+      lightboxTitle.textContent = dict[item.titleKey];
+      lightboxDesc.textContent = dict[item.descKey];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event.target === lightbox || event.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* 7. 스크롤 리빌 애니메이션 */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* 8. 실험실 무드 인터랙티브 캔버스 (모든 방울을 동일한 파스텔 유리 캡슐 디자인으로 통일) */
+    const canvas = document.getElementById('color-push-canvas');
+    const heroSection = document.getElementById('home');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const palettes = [
+      ['#f1b2c6', '#d4c4e3', '#96c3de'],
+      ['#9fd195', '#ebe08a', '#f1b2c6'],
+      ['#96c3de', '#d4c4e3', '#f3efe6'],
+      ['#f1b2c6', '#ebe08a', '#96c3de'],
+      ['#d4c4e3', '#9fd195', '#f3efe6'],
+      ['#8ab6d6', '#d4c4e3', '#f1b2c6'],
+      ['#ebe08a', '#f1b2c6', '#d4c4e3'],
+      ['#96c3de', '#9fd195', '#ebe08a']
+    ];
+
+    const nodeTemplates = [
+      { rx: 0.09, ry: 0.14, w: 124, h: 114, p: 0, angle: 0.25 },
+      { rx: 0.21, ry: 0.20, w: 74,  h: 60,  p: 2, angle: 0.35 },
+      { rx: 0.19, ry: 0.30, w: 96,  h: 46,  p: 1, angle: 0 },
+      { rx: 0.34, ry: 0.22, w: 52,  h: 136, p: 2, angle: 1.57 },
+      { rx: 0.44, ry: 0.26, w: 70,  h: 66,  p: 7, angle: 0.15 },
+      { rx: 0.51, ry: 0.13, w: 126, h: 118, p: 4, angle: 0.4 },
+      { rx: 0.76, ry: 0.18, w: 74,  h: 116, p: 1, angle: 1.4 },
+      { rx: 0.85, ry: 0.17, w: 112, h: 100, p: 3, angle: -0.3 },
+      { rx: 0.66, ry: 0.35, w: 62,  h: 84,  p: 4, angle: 0.85 },
+      { rx: 0.72, ry: 0.30, w: 76,  h: 76,  p: 5, angle: 0.6 },
+      { rx: 0.91, ry: 0.33, w: 88,  h: 116, p: 0, angle: 0.05 },
+      { rx: 0.09, ry: 0.50, w: 114, h: 136, p: 2, angle: 0.3 },
+      { rx: 0.16, ry: 0.58, w: 44,  h: 66,  p: 6, angle: 0.1 },
+      { rx: 0.25, ry: 0.49, w: 98,  h: 80,  p: 3, angle: 0.2 },
+      { rx: 0.37, ry: 0.62, w: 130, h: 126, p: 7, angle: 0.5 },
+      { rx: 0.63, ry: 0.49, w: 188, h: 76,  p: 0, angle: 0 },
+      { rx: 0.77, ry: 0.60, w: 94,  h: 94,  p: 4, angle: 0.15 },
+      { rx: 0.08, ry: 0.76, w: 56,  h: 80,  p: 5, angle: 0.2 },
+      { rx: 0.19, ry: 0.73, w: 74,  h: 90,  p: 1, angle: 1.1 },
+      { rx: 0.26, ry: 0.80, w: 88,  h: 114, p: 1, angle: 1.2 },
+      { rx: 0.52, ry: 0.76, w: 90,  h: 84,  p: 3, angle: -0.4 },
+      { rx: 0.78, ry: 0.80, w: 82,  h: 68,  p: 5, angle: -0.25 },
+      { rx: 0.84, ry: 0.74, w: 70,  h: 54,  p: 6, angle: 0.3 },
+      { rx: 0.93, ry: 0.78, w: 64,  h: 144, p: 2, angle: 1.57 }
+    ];
+
+    let nodes = [];
+
+    function initNodes() {
+      const rect = heroSection.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const scale = Math.max(0.55, Math.min(1.08, width / 1280));
+
+      nodes = nodeTemplates.map((t, idx) => {
+        const homeX = t.rx * width;
+        const homeY = t.ry * height;
+        return {
+          homeX,
+          homeY,
+          x: homeX,
+          y: homeY,
+          vx: 0,
+          vy: 0,
+          w: t.w * scale,
+          h: t.h * scale,
+          colors: palettes[t.p],
+          angle: t.angle,
+          phase: idx * 0.7,
+          speed: 0.008 + (idx % 5) * 0.002
+        };
+      });
+    }
+
+    initNodes();
+    window.addEventListener('resize', initNodes);
+
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      pointer.active = false;
+    });
+
+    heroSection.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.touches[0].clientX - rect.left;
+        pointer.y = e.touches[0].clientY - rect.top;
+        pointer.active = true;
+      }
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', () => {
+      pointer.active = false;
+    });
+
+    function drawRoundedPill(x, y, w, h) {
+      const r = Math.min(w, h) * 0.48;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    }
+
+    function drawNode(n) {
+      ctx.save();
+      drawRoundedPill(n.x, n.y, n.w, n.h);
+      ctx.clip();
+
+      /* 파스텔 색채 그라데이션 */
+      const reach = Math.max(n.w, n.h) * 0.68;
+      const gx = Math.cos(n.angle) * reach;
+      const gy = Math.sin(n.angle) * reach;
+      const grad = ctx.createLinearGradient(n.x - gx, n.y - gy, n.x + gx, n.y + gy);
+      const cols = n.colors;
+      cols.forEach((c, i) => {
+        grad.addColorStop(i / (cols.length - 1), c);
+      });
+      ctx.fillStyle = grad;
+      ctx.fillRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h);
+
+      /* 유리 방울 표면의 은은한 반사광 */
+      const radial = ctx.createRadialGradient(
+        n.x - n.w * 0.2,
+        n.y - n.h * 0.18,
+        2,
+        n.x,
+        n.y,
+        Math.max(n.w, n.h) * 0.72
+      );
+      radial.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+      radial.addColorStop(0.55, 'rgba(255, 255, 255, 0.08)');
+      radial.addColorStop(1, 'rgba(74, 98, 130, 0.06)');
+      ctx.fillStyle = radial;
+      ctx.fillRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h);
+
+      ctx.restore();
+
+      /* 유리 캡슐 외곽 하이라이트 테두리 */
+      ctx.save();
+      drawRoundedPill(n.x, n.y, n.w, n.h);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animateNodes() {
+      ctx.clearRect(0, 0, width, height);
+
+      nodes.forEach((n) => {
+        n.phase += n.speed;
+        const floatX = Math.cos(n.phase) * 7;
+        const floatY = Math.sin(n.phase * 1.15) * 7;
+        const targetX = n.homeX + floatX;
+        const targetY = n.homeY + floatY;
+
+        if (pointer.active) {
+          const dx = n.x - pointer.x;
+          const dy = n.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          const pushRadius = 210;
+          if (dist < pushRadius && dist > 0.1) {
+            const force = ((pushRadius - dist) / pushRadius) * 2.4;
+            n.vx += (dx / dist) * force;
+            n.vy += (dy / dist) * force;
+          }
+        }
+
+        n.vx += (targetX - n.x) * 0.035;
+        n.vy += (targetY - n.y) * 0.035;
+        n.vx *= 0.86;
+        n.vy *= 0.86;
+
+        n.x += n.vx;
+        n.y += n.vy;
+
+        drawNode(n);
+      });
+
+      requestAnimationFrame(animateNodes);
+    }
+
+    animateNodes();
+  </script>
+</body>
+</html>
