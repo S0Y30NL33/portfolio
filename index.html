@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이소연 | SOYEON LEE — 탐스러운 실험실</title>
+  <meta name="description" content="이소연(SOYEON LEE) 작가 포트폴리오 — 탐스러운 대상을 탐하고, 탐구하고, 탐하다." />
+
+  <!-- 웹폰트 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --surface-subtle: #fafafa;
+      --text-primary: #141414;
+      --text-secondary: #595959;
+      --text-muted: #8c8c8c;
+      --border-light: #eaeaea;
+      --border-strong: #141414;
+      --accent-yellow: #f2c318;
+      --accent-cyan: #38b6d8;
+      --accent-red: #d93829;
+      --font-sans: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif-ko: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --max-width: 1180px;
+      --header-height: 76px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* 상단 고정 내비게이션 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-ko {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      transition: width 0.3s var(--transition-smooth);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-primary);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-primary);
+    }
+
+    /* 메인 레이아웃 */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 110px 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 16px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 1. HOME 섹션 (Color Push 레퍼런스 스타일) */
+    #home {
+      position: relative;
+      max-width: 100%;
+      width: 100%;
+      min-height: 100vh;
+      padding: calc(var(--header-height) + 24px) 24px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #color-push-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+      transition: opacity 0.5s ease;
+    }
+
+    body.motion-off #color-push-canvas {
+      opacity: 0.25;
+    }
+
+    .hero-center-box {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 28px 44px 32px;
+      border-radius: 28px;
+      pointer-events: auto;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hero-name-ko {
+      font-family: var(--font-serif-ko);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .hero-name-en {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+      word-break: keep-all;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 12px 26px;
+      border: 1px solid var(--text-primary);
+      border-radius: 999px;
+      background: #ffffff;
+      transition: all 0.3s var(--transition-smooth);
+    }
+
+    .hero-cta:hover {
+      background: var(--text-primary);
+      color: #ffffff;
+      transform: translateY(2px);
+    }
+
+    /* 2. WORKS 섹션 */
+    .project-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .project-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .tab-btn.upcoming-tab {
+      border-style: dashed;
+    }
+
+    .tab-btn.hidden-tab {
+      display: none;
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .toggle-upcoming-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--text-secondary);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toggle-upcoming-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .project-panel {
+      display: none;
+      animation: panelFade 0.45s var(--transition-smooth);
+    }
+
+    .project-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .artworks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .artwork-item {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .artwork-item:nth-child(even) {
+      grid-template-columns: 0.85fr 1.35fr;
+    }
+
+    .artwork-item:nth-child(even) .artwork-image-box {
+      order: 2;
+    }
+
+    .artwork-item:nth-child(even) .artwork-meta {
+      order: 1;
+      text-align: right;
+    }
+
+    .artwork-image-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 22px;
+      cursor: zoom-in;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .artwork-image-box:hover {
+      border-color: #cccccc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.045);
+    }
+
+    .artwork-image-box img {
+      width: 100%;
+      height: auto;
+      max-height: 680px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+
+    .artwork-image-box:hover img {
+      transform: scale(1.012);
+    }
+
+    .artwork-meta {
+      padding-bottom: 8px;
+    }
+
+    .artwork-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .artwork-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .artwork-spec {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .zoom-hint {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .artwork-image-box:hover + .artwork-meta .zoom-hint,
+    .zoom-hint:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .upcoming-placeholder {
+      border: 1px dashed #d4d4d4;
+      background: rgba(250, 250, 250, 0.75);
+      padding: 84px 32px;
+      text-align: center;
+    }
+
+    .upcoming-placeholder .status-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+
+    .upcoming-placeholder h4 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-placeholder p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 3. ABOUT 섹션 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-theme-card {
+      padding: 36px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .about-theme-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 3px;
+      background: var(--accent-yellow);
+    }
+
+    .theme-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .theme-quote {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .about-bio {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-bio p {
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .about-details {
+      margin-top: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .detail-item dt {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-item dd {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* 4. EXHIBITIONS 섹션 */
+    .exhibition-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    .exhibition-list {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .exhibition-row {
+      display: grid;
+      grid-template-columns: 90px 100px 1fr auto;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 8px;
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.25s ease;
+    }
+
+    .exhibition-row:hover {
+      background-color: rgba(250, 250, 250, 0.9);
+    }
+
+    .exhibition-row.hidden-row {
+      display: none;
+    }
+
+    .ex-year {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .ex-type {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      text-align: center;
+      width: fit-content;
+    }
+
+    .ex-type.solo {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .ex-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .ex-venue {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* 5. CONTACT 섹션 */
+    .contact-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 56px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .contact-copy h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-copy p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 24px;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .contact-btn.secondary {
+      border-color: var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .contact-btn.secondary:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    /* 푸터 */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-light);
+      padding: 36px 28px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .motion-toggle {
+      appearance: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .motion-toggle:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    /* 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.97);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--text-primary);
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+    }
+
+    .lightbox-caption {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .lightbox-caption h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lightbox-caption p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--transition-smooth), transform 0.75s var(--transition-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 반응형 디자인 */
+    @media (max-width: 920px) {
+      .artwork-item,
+      .artwork-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .artwork-item:nth-child(even) .artwork-image-box {
+        order: 1;
+      }
+
+      .artwork-item:nth-child(even) .artwork-meta {
+        order: 2;
+        text-align: left;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .exhibition-row {
+        grid-template-columns: 64px 76px 1fr;
+        gap: 12px;
+      }
+
+      .ex-venue {
+        grid-column: 3;
+        text-align: left;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-light);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 28px;
+        gap: 16px;
+        display: none;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      section {
+        padding: 80px 20px;
+      }
+
+      .hero-center-box {
+        padding: 22px 24px 26px;
+      }
+
+      .contact-box {
+        padding: 36px 24px;
+      }
+
+      .about-details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-ko">이소연</span>
+        <span class="brand-en">SOYEON LEE</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home" class="active">HOME</a></li>
+          <li><a href="#works">WORKS</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#exhibitions">EXHIBITIONS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME (Color Push 인터랙티브 캔버스 + 중앙 타이포그래피) -->
+    <section id="home">
+      <canvas id="color-push-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-center-box reveal">
+        <div class="hero-title-row">
+          <h1 class="hero-name-ko">이소연</h1>
+          <span class="hero-name-en">SOYEON LEE</span>
+        </div>
+        <p class="hero-tagline">탐스러운 실험실에 오신 걸 환영합니다</p>
+        <a href="#works" class="hero-cta">
+          <span>작품 둘러보기</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. WORKS -->
+    <section id="works">
+      <div class="section-header reveal">
+        <h2 class="section-title">WORKS &amp; PROJECTS</h2>
+        <span class="section-sub">작품을 클릭하면 크게 감상할 수 있습니다</span>
+      </div>
+
+      <!-- 프로젝트 탭 메뉴 및 더보기/숨기기 컨트롤 -->
+      <div class="project-controls reveal">
+        <div class="project-tabs" role="tablist" aria-label="프로젝트 목록">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-project="project1">
+            PROJECT 01
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project2">
+            PROJECT 02 <span class="tab-badge">미정</span>
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project3">
+            PROJECT 03 <span class="tab-badge">미정</span>
+          </button>
+          <button class="tab-btn upcoming-tab hidden-tab" role="tab" aria-selected="false" data-project="project4">
+            PROJECT 04 <span class="tab-badge">미정</span>
+          </button>
+        </div>
+
+        <button type="button" class="toggle-upcoming-btn" id="toggleUpcomingBtn">
+          + 프로젝트 2–4 더보기
+        </button>
+      </div>
+
+      <!-- 프로젝트 1 패널 -->
+      <div class="project-panel active" id="project1" role="tabpanel">
+        <div class="artworks-list">
+          <!-- 작품 1 -->
+          <article class="artwork-item reveal">
+            <div class="artwork-image-box" onclick="openLightbox('이소연,(출).jpg', '출:出', '2025 · 장지에 분채와 먹 · 60.6×72.7cm')">
+              <img src="이소연,(출).jpg" alt="이소연, 출:出, 2025, 장지에 분채와 먹, 60.6x72.7cm" />
+            </div>
+            <div class="artwork-meta">
+              <span class="artwork-num">WORK 01</span>
+              <h4 class="artwork-title">출:出</h4>
+              <p class="artwork-spec">
+                2025<br />
+                장지에 분채와 먹<br />
+                60.6 × 72.7 cm
+              </p>
+              <span class="zoom-hint" onclick="openLightbox('이소연,(출).jpg', '출:出', '2025 · 장지에 분채와 먹 · 60.6×72.7cm')">확대 보기 ↗</span>
+            </div>
+          </article>
+
+          <!-- 작품 2 -->
+          <article class="artwork-item reveal">
+            <div class="artwork-image-box" onclick="openLightbox('이소연,(휴).jpg', '휴:休', '2026 · 캔버스에 유채 · 45.5×33.4cm')">
+              <img src="이소연,(휴).jpg" alt="이소연, 휴:休, 2026, 캔버스에 유채, 45.5x33.4cm" />
+            </div>
+            <div class="artwork-meta">
+              <span class="artwork-num">WORK 02</span>
+              <h4 class="artwork-title">휴:休</h4>
+              <p class="artwork-spec">
+                2026<br />
+                캔버스에 유채<br />
+                45.5 × 33.4 cm
+              </p>
+              <span class="zoom-hint" onclick="openLightbox('이소연,(휴).jpg', '휴:休', '2026 · 캔버스에 유채 · 45.5×33.4cm')">확대 보기 ↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 프로젝트 2 패널 (추가 예정) -->
+      <div class="project-panel" id="project2" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 02 · COMING SOON</span>
+          <h4>추가 예정 프로젝트 (미정)</h4>
+          <p>새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+
+      <!-- 프로젝트 3 패널 (추가 예정) -->
+      <div class="project-panel" id="project3" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 03 · COMING SOON</span>
+          <h4>추가 예정 프로젝트 (미정)</h4>
+          <p>새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+
+      <!-- 프로젝트 4 패널 (추가 예정) -->
+      <div class="project-panel" id="project4" role="tabpanel">
+        <div class="upcoming-placeholder">
+          <span class="status-tag">PROJECT 04 · COMING SOON</span>
+          <h4>추가 예정 프로젝트 (미정)</h4>
+          <p>새로운 실험과 작업이 곧 기록될 예정입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about">
+      <div class="section-header reveal">
+        <h2 class="section-title">ABOUT</h2>
+        <span class="section-sub">작가 소개 및 작업 방향</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-theme-card reveal">
+          <span class="theme-label">THEME · 작업의 주제</span>
+          <p class="theme-quote">“탐스러운 대상을 탐하고, 탐구하고, 탐하다.”</p>
+        </div>
+
+        <div class="about-bio reveal">
+          <p>
+            세상의 흥미로운 구석을 찾아 탐하고 탐구합니다.<br />
+            주제와 매체의 경계를 넘나들며 자유로운 실험을 합니다.
+          </p>
+
+          <dl class="about-details">
+            <div class="detail-item">
+              <dt>ARTIST</dt>
+              <dd>이소연 (SOYEON LEE)</dd>
+            </div>
+            <div class="detail-item">
+              <dt>MEDIUM &amp; FIELD</dt>
+              <dd>평면, 입체, 디지털 등</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXHIBITIONS -->
+    <section id="exhibitions">
+      <div class="section-header reveal">
+        <h2 class="section-title">EXHIBITIONS</h2>
+        <span class="section-sub">전시 이력 (최신순)</span>
+      </div>
+
+      <div class="exhibition-filters reveal">
+        <button class="filter-pill active" data-filter="all">전체 (7)</button>
+        <button class="filter-pill" data-filter="solo">개인전 (1)</button>
+        <button class="filter-pill" data-filter="group">단체전 (6)</button>
+      </div>
+
+      <div class="exhibition-list reveal" id="exhibitionList">
+        <div class="exhibition-row" data-category="solo">
+          <span class="ex-year">2026</span>
+          <span class="ex-type solo">개인전</span>
+          <span class="ex-title">탐</span>
+          <span class="ex-venue">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2026</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">비정형 프로토콜</span>
+          <span class="ex-venue">의왕스마트시티퀀텀</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2026</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">판화 단체전</span>
+          <span class="ex-venue">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">공간과 조형 단체전</span>
+          <span class="ex-venue">서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">Tradition? Transition!</span>
+          <span class="ex-venue">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2025</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">OUR colOUR</span>
+          <span class="ex-venue">스페이스 제로, 서울</span>
+        </div>
+
+        <div class="exhibition-row" data-category="group">
+          <span class="ex-year">2024</span>
+          <span class="ex-type">단체전</span>
+          <span class="ex-title">실재(實在)와 환상(幻想) 사이</span>
+          <span class="ex-venue">스페이스 제로, 서울</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="contact">
+      <div class="section-header reveal">
+        <h2 class="section-title">CONTACT</h2>
+        <span class="section-sub">전시 및 작업 문의</span>
+      </div>
+
+      <div class="contact-box reveal">
+        <div class="contact-copy">
+          <h3>함께 이야기 나누기</h3>
+          <p>전시 제안, 작품 문의, 협업 등 언제든 편하게 연락해 주세요.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:artist.soyeon@example.com" class="contact-btn" id="emailLink">
+            이메일 보내기
+          </a>
+          <button type="button" class="contact-btn secondary" id="copyEmailBtn" data-email="artist.soyeon@example.com">
+            이메일 주소 복사
+          </button>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="contact-btn secondary">
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 SOYEON LEE (이소연). All rights reserved.</span>
+      <button type="button" class="motion-toggle" id="motionToggleBtn">배경 모션 끄기</button>
+    </div>
+  </footer>
+
+  <!-- 작품 고화질 확대 보기 라이트박스 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)">닫기 ✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <h4 id="lightboxTitle"></h4>
+      <p id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    /* 1. 모바일 내비게이션 토글 */
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('#navMenu a');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+      });
+    });
+
+    /* 스크롤 위치에 따른 메뉴 활성화 */
+    const sections = document.querySelectorAll('main section');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* 2. 프로젝트 탭 전환 및 프로젝트 2~4 더보기/숨기기 */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const projectPanels = document.querySelectorAll('.project-panel');
+    const toggleUpcomingBtn = document.getElementById('toggleUpcomingBtn');
+    const upcomingTabs = document.querySelectorAll('.upcoming-tab');
+    let upcomingExpanded = false;
+
+    function activateProject(projectId) {
+      tabButtons.forEach((btn) => {
+        const isMatch = btn.dataset.project === projectId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+
+      projectPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === projectId);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activateProject(btn.dataset.project);
+      });
+    });
+
+    toggleUpcomingBtn.addEventListener('click', () => {
+      upcomingExpanded = !upcomingExpanded;
+      upcomingTabs.forEach((tab) => {
+        tab.classList.toggle('hidden-tab', !upcomingExpanded);
+      });
+
+      if (upcomingExpanded) {
+        toggleUpcomingBtn.textContent = '− 프로젝트 2–4 숨기기';
+      } else {
+        toggleUpcomingBtn.textContent = '+ 프로젝트 2–4 더보기';
+        activateProject('project1');
+      }
+    });
+
+    /* 3. 전시 이력 필터 (전체 / 개인전 / 단체전) */
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const exhibitionRows = document.querySelectorAll('.exhibition-row');
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+        exhibitionRows.forEach((row) => {
+          if (filter === 'all' || row.dataset.category === filter) {
+            row.classList.remove('hidden-row');
+          } else {
+            row.classList.add('hidden-row');
+          }
+        });
+      });
+    });
+
+    /* 4. 이메일 복사 기능 */
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = '복사 완료 ✓';
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+        }, 2000);
+      } catch (err) {
+        alert('이메일 주소: ' + email);
+      }
+    });
+
+    /* 5. 작품 라이트박스(확대 모달) */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    function openLightbox(src, title, desc) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = desc;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event.target === lightbox || event.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* 6. 스크롤 리빌 애니메이션 */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* 7. Color Push 스타일 인터랙티브 캔버스 (알약/조약돌 색채 노드 + '+' 노드 물리 밀어내기) */
+    const canvas = document.getElementById('color-push-canvas');
+    const heroSection = document.getElementById('home');
+    const ctx = canvas.getContext('2d');
+    const motionToggleBtn = document.getElementById('motionToggleBtn');
+    let motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!motionEnabled) {
+      document.body.classList.add('motion-off');
+      motionToggleBtn.textContent = '배경 모션 켜기';
+    }
+
+    motionToggleBtn.addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      document.body.classList.toggle('motion-off', !motionEnabled);
+      motionToggleBtn.textContent = motionEnabled ? '배경 모션 끄기' : '배경 모션 켜기';
+    });
+
+    let width = 0;
+    let height = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const palettes = [
+      ['#85b96b', '#2b9d8f', '#e76f51', '#f4a261'],
+      ['#e63946', '#7b2cbf', '#3a86ff', '#f4a261'],
+      ['#560bad', '#d97288', '#e5989b', '#6d597a'],
+      ['#2a9d8f', '#1d3557', '#e63946', '#f2c318'],
+      ['#f28482', '#3a86ff', '#f7ede2', '#e07a5f'],
+      ['#3d5a80', '#98c1d9', '#ee6c4d', '#f2c318'],
+      ['#6a4c93', '#ff595e', '#ffca3a', '#1982c4'],
+      ['#8d99ae', '#edf2f4', '#ef233c', '#f4a261']
+    ];
+
+    const nodeTemplates = [
+      { rx: 0.09, ry: 0.16, w: 120, h: 112, type: 'color', p: 0, angle: 0.2 },
+      { rx: 0.21, ry: 0.22, w: 72,  h: 58,  type: 'plus',  p: 0, angle: 0 },
+      { rx: 0.19, ry: 0.31, w: 94,  h: 44,  type: 'color', p: 1, angle: 0 },
+      { rx: 0.34, ry: 0.24, w: 50,  h: 132, type: 'color', p: 2, angle: 1.57 },
+      { rx: 0.44, ry: 0.28, w: 68,  h: 64,  type: 'color', p: 7, angle: 0.1 },
+      { rx: 0.51, ry: 0.14, w: 122, h: 116, type: 'color', p: 4, angle: 0.4 },
+      { rx: 0.76, ry: 0.19, w: 72,  h: 114, type: 'color', p: 1, angle: 1.4 },
+      { rx: 0.85, ry: 0.19, w: 108, h: 98,  type: 'color', p: 4, angle: -0.3 },
+      { rx: 0.66, ry: 0.36, w: 60,  h: 82,  type: 'plus',  p: 0, angle: 0 },
+      { rx: 0.72, ry: 0.31, w: 74,  h: 74,  type: 'color', p: 3, angle: 0.6 },
+      { rx: 0.91, ry: 0.34, w: 86,  h: 114, type: 'color', p: 4, angle: 0.05 },
+      { rx: 0.09, ry: 0.51, w: 112, h: 134, type: 'color', p: 5, angle: 0.3 },
+      { rx: 0.16, ry: 0.59, w: 42,  h: 64,  type: 'color', p: 2, angle: 0.1 },
+      { rx: 0.25, ry: 0.51, w: 96,  h: 78,  type: 'color', p: 6, angle: 0.2 },
+      { rx: 0.37, ry: 0.64, w: 126, h: 124, type: 'color', p: 3, angle: 0.5 },
+      { rx: 0.63, ry: 0.50, w: 184, h: 74,  type: 'color', p: 1, angle: 0 },
+      { rx: 0.77, ry: 0.61, w: 92,  h: 92,  type: 'color', p: 7, angle: 0.15 },
+      { rx: 0.08, ry: 0.77, w: 54,  h: 78,  type: 'color', p: 5, angle: 0.2 },
+      { rx: 0.19, ry: 0.74, w: 72,  h: 88,  type: 'plus',  p: 0, angle: 0 },
+      { rx: 0.26, ry: 0.81, w: 86,  h: 112, type: 'color', p: 3, angle: 1.2 },
+      { rx: 0.52, ry: 0.81, w: 86,  h: 82,  type: 'color', p: 4, angle: -0.4 },
+      { rx: 0.78, ry: 0.82, w: 80,  h: 66,  type: 'plus',  p: 0, angle: 0 },
+      { rx: 0.84, ry: 0.76, w: 68,  h: 52,  type: 'color', p: 0, angle: 0.3 },
+      { rx: 0.93, ry: 0.79, w: 62,  h: 142, type: 'color', p: 6, angle: 1.57 }
+    ];
+
+    let nodes = [];
+
+    function initNodes() {
+      const rect = heroSection.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const scale = Math.max(0.62, Math.min(1.08, width / 1280));
+
+      nodes = nodeTemplates.map((t, idx) => {
+        const homeX = t.rx * width;
+        const homeY = t.ry * height;
+        return {
+          homeX,
+          homeY,
+          x: homeX,
+          y: homeY,
+          vx: 0,
+          vy: 0,
+          w: t.w * scale,
+          h: t.h * scale,
+          type: t.type,
+          colors: palettes[t.p],
+          angle: t.angle,
+          phase: idx * 0.7,
+          speed: 0.008 + (idx % 5) * 0.002
+        };
+      });
+    }
+
+    initNodes();
+    window.addEventListener('resize', initNodes);
+
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      pointer.active = false;
+    });
+
+    heroSection.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.touches[0].clientX - rect.left;
+        pointer.y = e.touches[0].clientY - rect.top;
+        pointer.active = true;
+      }
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', () => {
+      pointer.active = false;
+    });
+
+    function drawRoundedPill(x, y, w, h) {
+      const r = Math.min(w, h) * 0.48;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+    }
+
+    function drawNode(n) {
+      ctx.save();
+      drawRoundedPill(n.x, n.y, n.w, n.h);
+      ctx.clip();
+
+      if (n.type === 'plus') {
+        ctx.fillStyle = '#0c0c0c';
+        ctx.fillRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h);
+
+        /* 중앙 십자(+) 아이콘 */
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.4;
+        const arm = Math.min(n.w, n.h) * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(n.x - arm, n.y);
+        ctx.lineTo(n.x + arm, n.y);
+        ctx.moveTo(n.x, n.y - arm);
+        ctx.lineTo(n.x, n.y + arm);
+        ctx.stroke();
+      } else {
+        /* 유화/수채 색채 결 그라데이션 */
+        const reach = Math.max(n.w, n.h) * 0.65;
+        const gx = Math.cos(n.angle) * reach;
+        const gy = Math.sin(n.angle) * reach;
+        const grad = ctx.createLinearGradient(n.x - gx, n.y - gy, n.x + gx, n.y + gy);
+        const cols = n.colors;
+        cols.forEach((c, i) => {
+          grad.addColorStop(i / (cols.length - 1), c);
+        });
+        ctx.fillStyle = grad;
+        ctx.fillRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h);
+
+        /* 물감이 번지는 듯한 부드러운 유채 하이라이트 */
+        const radial = ctx.createRadialGradient(
+          n.x - n.w * 0.15,
+          n.y - n.h * 0.12,
+          2,
+          n.x,
+          n.y,
+          Math.max(n.w, n.h) * 0.65
+        );
+        radial.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+        radial.addColorStop(0.6, 'rgba(255, 255, 255, 0.04)');
+        radial.addColorStop(1, 'rgba(0, 0, 0, 0.06)');
+        ctx.fillStyle = radial;
+        ctx.fillRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h);
+      }
+
+      ctx.restore();
+    }
+
+    function animateNodes() {
+      ctx.clearRect(0, 0, width, height);
+
+      nodes.forEach((n) => {
+        if (motionEnabled) {
+          n.phase += n.speed;
+          const floatX = Math.cos(n.phase) * 7;
+          const floatY = Math.sin(n.phase * 1.15) * 7;
+          const targetX = n.homeX + floatX;
+          const targetY = n.homeY + floatY;
+
+          /* 커서 근접 시 바깥으로 밀려나는 Color Push 물리 반응 */
+          if (pointer.active) {
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            const pushRadius = 210;
+            if (dist < pushRadius && dist > 0.1) {
+              const force = ((pushRadius - dist) / pushRadius) * 2.4;
+              n.vx += (dx / dist) * force;
+              n.vy += (dy / dist) * force;
+            }
+          }
+
+          /* 원래 자리로 부드럽게 복원되는 탄성 */
+          n.vx += (targetX - n.x) * 0.035;
+          n.vy += (targetY - n.y) * 0.035;
+          n.vx *= 0.86;
+          n.vy *= 0.86;
+
+          n.x += n.vx;
+          n.y += n.vy;
+        }
+
+        drawNode(n);
+      });
+
+      requestAnimationFrame(animateNodes);
+    }
+
+    animateNodes();
+  </script>
+</body>
+</html>
